@@ -1,0 +1,19 @@
+.Canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 900px;
+
+  .title path {
+    stroke: var(--white);
+    stroke-width: 10;
+    stroke-linecap: round;
+    opacity: 0.5;
+  }
+
+  .hole {
+    fill: var(--ink);
+    opacity: 0.25;
+  }
+}

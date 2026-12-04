@@ -1,0 +1,11 @@
+@import 'stylesheets/vars.css';
+@import 'stylesheets/reset.css';
+@import 'stylesheets/fonts.css';
+@import 'stylesheets/basics.css';
+
+@import 'components/Canvas/Canvas.css';
+@import 'components/Stitch/Stitch.css';
+@import 'components/Spools/Spools.css';
+@import 'components/RoundButton/RoundButton.css';
+@import 'components/Menu/Menu.css';
+@import 'components/Needle/Needle.css';

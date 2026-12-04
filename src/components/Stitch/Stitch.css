@@ -1,0 +1,39 @@
+.Stitch {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.15s;
+
+  path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &.cross path {
+    stroke: var(--hot-pink);
+    stroke-width: 14;
+  }
+
+  &.stitch path {
+    stroke: var(--poppy);
+    stroke-width: 14;
+  }
+
+  &.silk path {
+    stroke: var(--sky);
+    stroke-width: 14;
+  }
+
+  &.knot circle {
+    fill: var(--olive);
+  }
+
+  &.playing {
+    transform: scale(1.25);
+  }
+
+  &.preview {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}

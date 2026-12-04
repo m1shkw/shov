@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Onest', Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  background-color: var(--bubble-gum);
+  color: var(--ink);
+  user-select: none;
+}
+
+.Scene {
+  position: relative;
+  flex-shrink: 0;
+  width: 1440px;
+  height: 900px;
+  transform: scale(var(--scale));
+  cursor: none;
+}

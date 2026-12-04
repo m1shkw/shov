@@ -1,0 +1,47 @@
+.Menu {
+  position: absolute;
+  top: 109px;
+  left: 21px;
+  width: 400px;
+  height: 360px;
+
+  .border {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    path {
+      stroke: var(--white);
+      stroke-width: 14;
+      stroke-linecap: round;
+    }
+  }
+
+  ul {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 360px;
+    height: 322px;
+    padding: 24px;
+    background-color: var(--white);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 22px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+
+  svg path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
