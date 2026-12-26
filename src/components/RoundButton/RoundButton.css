@@ -9,6 +9,10 @@
     left: 30px;
   }
 
+  &.clear {
+    left: 1189px;
+  }
+
   &.restart {
     left: 1268px;
   }

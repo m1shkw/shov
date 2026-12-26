@@ -7,10 +7,19 @@ import RoundButton from '../components/RoundButton/RoundButton.jsx'
 import Menu from '../components/Menu/Menu.jsx'
 import Needle from '../components/Needle/Needle.jsx'
 
-import { sceneWidth, sceneHeight, columns } from '../javascript/utilities.js'
 import {
+  sceneWidth,
+  sceneHeight,
+  columns,
+  once,
+  mix,
+  easeInOutSine
+} from '../javascript/utilities.js'
+import {
+  initInstruments,
   playStitch,
   playClick,
+  automate,
   startCloth,
   stopCloth
 } from '../javascript/instruments.js'
@@ -29,7 +38,7 @@ export default class Container extends PureComponent {
 
     this.state = {
       voice: 'cross',
-      stitches: [],
+      stitches: prepare(),
       playing: false,
       menuOpen: false,
       step: -1,
@@ -38,9 +47,13 @@ export default class Container extends PureComponent {
 
     this.nextStep = 0
     this.pass = -1
+    this.totalSteps = 0
+    this.partStart = 0
+    this.previousPart = 0
   }
 
   componentDidMount() {
+    initInstruments()
     this.resizeScene()
 
     window.addEventListener('resize', this.resizeScene)
@@ -61,6 +74,9 @@ export default class Container extends PureComponent {
       if (sounding.length > 0) {
         playClick(time)
       }
+
+      automate(this.getEnergy(), this.totalSteps, time)
+      this.totalSteps += 1
 
       Tone.getDraw().schedule(() => {
         this.handleStep(step)
@@ -96,6 +112,14 @@ export default class Container extends PureComponent {
     }
   }
 
+  getEnergy = () => {
+    const from = parts[this.previousPart].energy
+    const to = parts[this.state.part].energy
+    const progress = once(this.totalSteps - this.partStart, columns)
+
+    return mix(from, to, easeInOutSine(progress))
+  }
+
   handleStep = (step) => {
     if (step == 0) {
       this.handlePass()
@@ -112,6 +136,8 @@ export default class Container extends PureComponent {
 
     if (this.pass >= parts[part].passes) {
       this.pass = 0
+      this.previousPart = part
+      this.partStart = this.totalSteps
       nextPart = (part + 1) % parts.length
       Tone.getTransport().bpm.rampTo(parts[nextPart].bpm, 4)
     }
@@ -133,18 +159,24 @@ export default class Container extends PureComponent {
       startCloth()
     }
 
-    if (this.state.stitches.length == 0) {
-      this.setState({ stitches: prepare() })
-    }
-
     this.setState({ playing: !this.state.playing })
   }
 
-  handleRestartClick = () => {
+  resetComposition = (stitches) => {
     this.pass = -1
+    this.previousPart = this.state.part
+    this.partStart = this.totalSteps
     Tone.getTransport().bpm.rampTo(parts[0].bpm, 2)
 
-    this.setState({ stitches: [], part: 0 })
+    this.setState({ stitches, part: 0 })
+  }
+
+  handleClearClick = () => {
+    this.resetComposition([])
+  }
+
+  handleRestartClick = () => {
+    this.resetComposition(prepare())
   }
 
   handleMenuClick = () => {
@@ -191,6 +223,12 @@ export default class Container extends PureComponent {
           name="menu"
           icon={menuOpen ? 'close' : 'menu'}
           handleClick={this.handleMenuClick}
+        />
+
+        <RoundButton
+          name="clear"
+          icon="clear"
+          handleClick={this.handleClearClick}
         />
 
         <RoundButton

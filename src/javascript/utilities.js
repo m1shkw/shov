@@ -44,6 +44,30 @@ function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min
 }
 
+function once(position, length) {
+  return Math.min(Math.max(position / length, 0), 1)
+}
+
+function mix(from, to, progress) {
+  return from + (to - from) * progress
+}
+
+function easeInOutSine(progress) {
+  return -(Math.cos(Math.PI * progress) - 1) / 2
+}
+
+function noise(seed, knot) {
+  const value = Math.sin(knot * 12.9898 + seed * 78.233) * 43758.5453
+  return value - Math.floor(value)
+}
+
+function drift(seed, position, period) {
+  const knot = Math.floor(position / period)
+  const progress = position / period - knot
+
+  return mix(noise(seed, knot), noise(seed, knot + 1), easeInOutSine(progress))
+}
+
 function scenePoint(e, element) {
   const rect = element.getBoundingClientRect()
 
@@ -63,5 +87,9 @@ export {
   nearestHole,
   noteForRow,
   randomInt,
+  once,
+  mix,
+  easeInOutSine,
+  drift,
   scenePoint
 }

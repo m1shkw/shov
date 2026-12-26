@@ -1,11 +1,11 @@
-import { columns, randomInt } from './utilities.js'
+import { columns, rows, randomInt } from './utilities.js'
 
 const parts = [
-  { name: 'наметка', passes: 2, bpm: 76 },
-  { name: 'плетение', passes: 2, bpm: 92 },
-  { name: 'орнамент', passes: 2, bpm: 108 },
-  { name: 'распускание', passes: 2, bpm: 72 },
-  { name: 'пустая канва', passes: 1, bpm: 84 }
+  { name: 'наметка', passes: 2, bpm: 100, energy: 0.2, slip: 0.04 },
+  { name: 'плетение', passes: 2, bpm: 120, energy: 0.55, slip: 0.08 },
+  { name: 'орнамент', passes: 2, bpm: 140, energy: 1, slip: 0.12 },
+  { name: 'распускание', passes: 2, bpm: 94, energy: 0.4, slip: 0 },
+  { name: 'пустая канва', passes: 1, bpm: 110, energy: 0, slip: 0 }
 ]
 
 const diamonds = [
@@ -110,6 +110,24 @@ function motif() {
   return diamond(column, row, size)
 }
 
+function slipRow(row, shift) {
+  return Math.min(Math.max(row + shift, 1), rows - 3)
+}
+
+function slip(stitches, chance) {
+  return stitches.map((stitch) => {
+    if (Math.random() > chance) {
+      return stitch
+    }
+
+    const shift = Math.random() < 0.5 ? -1 : 1
+    const from = [stitch.from[0], slipRow(stitch.from[1], shift)]
+    const to = [stitch.to[0], slipRow(stitch.to[1], shift)]
+
+    return { ...stitch, from, to }
+  })
+}
+
 function unravel(stitches) {
   const left = [...stitches]
   const count = Math.ceil(stitches.length / 3)
@@ -150,22 +168,23 @@ function sew(name, stitches) {
     return []
   }
 
-  let result = stitches
+  const part = parts.find((item) => item.name == name)
+  let result = slip(stitches, part.slip)
 
   if (name == 'наметка') {
-    result = [...stitches, tack(), tack()]
+    result = [...result, tack(), tack()]
   }
 
   if (name == 'плетение') {
-    result = [...stitches, tack(), cross(), cross(), silk()]
+    result = [...result, tack(), cross(), cross(), silk()]
   }
 
   if (name == 'орнамент') {
-    result = [...stitches, ...motif(), cross()]
+    result = [...result, ...motif(), cross()]
   }
 
   if (name == 'распускание') {
-    result = unravel(stitches)
+    result = unravel(result)
   }
 
   if (Math.random() < 0.3) {
