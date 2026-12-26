@@ -1,9 +1,9 @@
 .Menu {
   position: absolute;
-  top: 109px;
-  left: 21px;
+  top: 110px;
+  left: 20px;
   width: 400px;
-  height: 360px;
+  height: 480px;
 
   .border {
     position: absolute;
@@ -17,31 +17,59 @@
     }
   }
 
-  ul {
+  .panel {
     position: absolute;
     top: 20px;
     left: 20px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    justify-content: space-between;
     width: 360px;
-    height: 322px;
+    height: 440px;
     padding: 24px;
     background-color: var(--white);
   }
 
-  li {
+  .voice {
     display: flex;
     align-items: center;
     gap: 16px;
     font-size: 22px;
     line-height: 28px;
     white-space: nowrap;
+
+    svg path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
   }
 
-  svg path {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .divider {
+    height: 2px;
+    border-radius: 1px;
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .buttons {
+    display: flex;
+    gap: 14px;
+    padding-top: 4px;
+  }
+
+  .button {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 95px;
+    font-size: 16px;
+    line-height: 20px;
+
+    svg path {
+      stroke: var(--ink);
+      stroke-width: 2.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
   }
 }

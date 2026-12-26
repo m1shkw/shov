@@ -20,8 +20,10 @@ import {
   playStitch,
   playClick,
   automate,
+  restoreEffects,
   startCloth,
-  stopCloth
+  playSound,
+  pauseSound
 } from '../javascript/instruments.js'
 import { parts, makeStitch, prepare, sew } from '../javascript/needle.js'
 
@@ -153,10 +155,10 @@ export default class Container extends PureComponent {
 
     if (this.state.playing) {
       Tone.getTransport().pause()
-      stopCloth()
+      pauseSound()
     } else {
       Tone.getTransport().start()
-      startCloth()
+      playSound()
     }
 
     this.setState({ playing: !this.state.playing })
@@ -191,6 +193,12 @@ export default class Container extends PureComponent {
     await Tone.start()
 
     const stitch = makeStitch(this.state.voice, from, to)
+
+    startCloth()
+
+    if (!this.state.playing) {
+      restoreEffects()
+    }
 
     playStitch(stitch, Tone.now())
     playClick(Tone.now())

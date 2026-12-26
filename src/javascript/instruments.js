@@ -67,6 +67,7 @@ function initKnot() {
 
   updateEffectsStoreItem('knotSynth', knotSynth)
   updateEffectsStoreItem('knotDelay', knotDelay)
+  updateEffectsStoreItem('knotReverb', knotReverb)
 }
 
 function initCloth() {
@@ -140,12 +141,50 @@ function automate(energy, step, time) {
   })
 }
 
-function startCloth() {
-  getEffectsStoreItem('clothNoise').start()
+function rampWet(name, value) {
+  const wet = getEffectsStoreItem(name).wet
+  const now = Tone.now()
+
+  wet.cancelScheduledValues(now)
+  wet.rampTo(value, 0.2, now)
 }
 
-function stopCloth() {
-  getEffectsStoreItem('clothNoise').stop()
+function restoreEffects() {
+  const { stitch, silk, knot } = tunes
+
+  rampWet('stitchDelay', stitch.delay.wet)
+  rampWet('silkReverb', silk.reverb.wet)
+  rampWet('knotDelay', knot.delay.wet)
+  rampWet('knotReverb', knot.reverb.wet)
+}
+
+function muteEffects() {
+  rampWet('stitchDelay', 0)
+  rampWet('silkReverb', 0)
+  rampWet('knotDelay', 0)
+  rampWet('knotReverb', 0)
+}
+
+function startCloth() {
+  const clothNoise = getEffectsStoreItem('clothNoise')
+
+  if (clothNoise.state != 'started') {
+    clothNoise.start()
+  }
+}
+
+function playSound() {
+  startCloth()
+  restoreEffects()
+}
+
+function pauseSound() {
+  const now = Tone.now()
+
+  getEffectsStoreItem('silkSynth').triggerRelease(now)
+  getEffectsStoreItem('stitchSynth').releaseAll(now)
+
+  muteEffects()
 }
 
 function initInstruments() {
@@ -163,6 +202,8 @@ export {
   playClick,
   rustle,
   automate,
+  restoreEffects,
   startCloth,
-  stopCloth
+  playSound,
+  pauseSound
 }
